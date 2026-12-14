@@ -1,0 +1,300 @@
+
+:root {
+    --fundo: #f1f5f9;
+    --azul: #1d4ed8;
+    --escuro: #10264a;
+    --branco: #ffffff;
+    --texto: #172033;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--fundo);
+    color: var(--texto);
+}
+
+.topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 7%;
+    background: var(--branco);
+    position: sticky;
+    top: 0;
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--escuro);
+    font-size: 20px;
+}
+
+.marca-icone {
+    background: var(--azul);
+    color: white;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.navegacao {
+    display: flex;
+    gap: 25px;
+}
+
+.navegacao a {
+    text-decoration: none;
+    color: #64748b;
+}
+
+.navegacao a:hover {
+    color: var(--azul);
+}
+
+.tema-btn, .menu-toggle {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.menu-toggle {
+    display: none;
+}
+
+.hero {
+    padding: 80px 7%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.hero h1 {
+    font-size: 45px;
+    color: var(--escuro);
+    margin: 20px 0;
+}
+
+.hero h1 span {
+    color: var(--azul);
+}
+
+.hero p {
+    color: #64748b;
+    line-height: 1.7;
+}
+
+.etiqueta {
+    color: var(--azul);
+    font-weight: bold;
+}
+
+.botao-principal {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 13px 20px;
+    background: var(--azul);
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+.hero-painel {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px #00000010;
+}
+
+.hero-painel h1 {
+    font-size: 40px;
+    margin: 20px 0 0;
+}
+
+.mini-grade {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.mini-grade div {
+    background: var(--fundo);
+    padding: 15px 5px;
+    text-align: center;
+    border-radius: 8px;
+}
+
+.mini-grade b, .mini-grade small {
+    display: block;
+}
+
+.mini-grade b {
+    color: var(--azul);
+    font-size: 22px;
+}
+
+.secao {
+    padding: 60px 7%;
+}
+
+.secao h2 {
+    color: var(--escuro);
+    margin-bottom: 20px;
+}
+
+.sobre p {
+    line-height: 1.7;
+    color: #64748b;
+}
+
+.recursos {
+    background: white;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background: var(--fundo);
+    padding: 25px;
+    border-radius: 10px;
+    transition: .2s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card h3 {
+    color: var(--azul);
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #64748b;
+    line-height: 1.5;
+}
+
+.contato form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 500px;
+}
+
+.contato input, .contato textarea {
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+}
+
+.contato button {
+    padding: 12px;
+    background: var(--azul);
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.rodape {
+    background: var(--escuro);
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+.voltar-topo {
+    display: none;
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    padding: 12px 16px;
+    background: var(--azul);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.voltar-topo.visivel {
+    display: block;
+}
+
+body.escuro {
+    --fundo: #0c1424;
+    --branco: #142137;
+    --texto: #e5edf8;
+    --escuro: #dbeafe;
+}
+
+body.escuro .topo,
+body.escuro .hero-painel,
+body.escuro .recursos {
+    background: var(--branco);
+}
+
+body.escuro .card,
+body.escuro .mini-grade div {
+    background: #1b3554;
+}
+
+body.escuro .hero {
+    background: #101d32;
+}
+
+@media (max-width: 768px) {
+    .topo {
+        flex-wrap: wrap;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .navegacao {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        padding: 15px 0;
+    }
+
+    .navegacao.aberto {
+        display: flex;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+}

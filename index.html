@@ -4,115 +4,172 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portal Escolar</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+    <title>Cadastro Escolar 2</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
 </head>
 <body>
 
-<header class="topo" id="inicio">
-    <a class="marca" href="#inicio">
-        <span class="marca-icone">PE</span>
-        <span>Portal <strong>Escolar</strong></span>
-    </a>
-
-    <button class="menu-toggle" id="menuToggle">☰</button>
-
-    <nav class="navegacao" id="navegacao">
-        <a href="#inicio">Início</a>
-        <a href="#sobre">A escola</a>
-        <a href="#recursos">Recursos</a>
-        <a href="#contato">Contato</a>
-    </nav>
-
-    <button class="tema-btn" id="temaBtn">☾ Tema escuro</button>
+<header>
+    <h1>Cadastro Escolar 2</h1>
+    <p>Sistema de gerenciamento escolar</p>
 </header>
 
-<main>
-    <section class="hero">
-        <div class="hero-texto">
-            <span class="etiqueta">EDUCAÇÃO • TECNOLOGIA • FUTURO</span>
-            <h1>Uma escola conectada com o <span>seu futuro.</span></h1>
-            <p>
-                Um espaço para aproximar alunos, professores e famílias,
-                reunindo informações importantes da vida escolar.
-            </p>
-            <a class="botao-principal" href="#recursos">Conheça os recursos</a>
+<main class="container">
+
+    <section class="resumos">
+        <div class="card">
+            <h3>Alunos</h3>
+            <strong id="totalAlunos">0</strong>
         </div>
-
-        <div class="hero-painel">
-            <h3>Resumo escolar</h3>
-            <h1>2026</h1>
-            <p>Ano letivo</p>
-
-            <div class="mini-grade">
-                <div><b>12</b><small>Turmas</small></div>
-                <div><b>28</b><small>Professores</small></div>
-                <div><b>450</b><small>Alunos</small></div>
-            </div>
+        <div class="card">
+            <h3>Professores</h3>
+            <strong id="totalProfessores">0</strong>
+        </div>
+        <div class="card">
+            <h3>Turmas</h3>
+            <strong id="totalTurmas">0</strong>
         </div>
     </section>
 
-    <section class="sobre secao" id="sobre">
-        <h2>Sobre nossa escola</h2>
-        <p>
-            O Portal Escolar é uma página criada para facilitar o acesso
-            às informações escolares, aproximando alunos, professores
-            e famílias.
-        </p>
-    </section>
+    <nav class="abas">
+        <button class="aba ativa" data-secao="alunos">Alunos</button>
+        <button class="aba" data-secao="professores">Professores</button>
+        <button class="aba" data-secao="turmas">Turmas</button>
+    </nav>
 
-    <section class="secao recursos" id="recursos">
-        <h2>Áreas do portal</h2>
+    <section id="secao-alunos" class="secao ativa">
+        <h2>Cadastro de alunos</h2>
 
-        <div class="cards">
-            <article class="card">
-                <h3>Alunos</h3>
-                <p>Informações de matrícula e acompanhamento escolar.</p>
-            </article>
+        <form id="formAlunos">
+            <input type="hidden" id="alunoId">
 
-            <article class="card">
-                <h3>Professores</h3>
-                <p>Comunicados, materiais e organização das aulas.</p>
-            </article>
+            <label>Nome completo</label>
+            <input type="text" id="alunoNome" required placeholder="Nome do aluno">
 
-            <article class="card">
-                <h3>Turmas</h3>
-                <p>Consulta de turmas, disciplinas e horários.</p>
-            </article>
+            <label>CPF</label>
+            <input type="text" id="alunoCpf" placeholder="CPF">
 
-            <article class="card">
-                <h3>Atividades</h3>
-                <p>Acompanhamento de tarefas e avisos escolares.</p>
-            </article>
-        </div>
-    </section>
+            <label>Data de nascimento</label>
+            <input type="date" id="alunoNascimento">
 
-    <section class="contato secao" id="contato">
-        <h2>Entre em contato</h2>
+            <label>Turma</label>
+            <select id="alunoTurma">
+                <option value="">Selecione uma turma</option>
+            </select>
 
-        <form id="formContato">
-            <label for="nome">Nome:</label>
-            <input type="text" id="nome" required>
-
-            <label for="email">E-mail:</label>
-            <input type="email" id="email" required>
-
-            <label for="mensagem">Mensagem:</label>
-            <textarea id="mensagem" required></textarea>
-
-            <button type="submit">Enviar mensagem</button>
-            <p id="retorno"></p>
+            <button type="submit" id="salvarAluno">Cadastrar aluno</button>
+            <button type="button" id="cancelarAluno" hidden>Cancelar</button>
         </form>
+
+        <h3>Alunos cadastrados</h3>
+        <input type="search" id="buscaAlunos" placeholder="Pesquisar aluno">
+
+        <div class="tabela">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>CPF</th>
+                        <th>Nascimento</th>
+                        <th>Turma</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="listaAlunos"></tbody>
+            </table>
+        </div>
     </section>
+
+    <section id="secao-professores" class="secao">
+        <h2>Cadastro de professores</h2>
+
+        <form id="formProfessores">
+            <input type="hidden" id="professorId">
+
+            <label>Nome completo</label>
+            <input type="text" id="professorNome" required placeholder="Nome do professor">
+
+            <label>Disciplina</label>
+            <input type="text" id="professorDisciplina" required placeholder="Disciplina">
+
+            <label>E-mail</label>
+            <input type="email" id="professorEmail" placeholder="E-mail">
+
+            <button type="submit" id="salvarProfessor">Cadastrar professor</button>
+            <button type="button" id="cancelarProfessor" hidden>Cancelar</button>
+        </form>
+
+        <h3>Professores cadastrados</h3>
+        <input type="search" id="buscaProfessores" placeholder="Pesquisar professor">
+
+        <div class="tabela">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>Disciplina</th>
+                        <th>E-mail</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="listaProfessores"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="secao-turmas" class="secao">
+        <h2>Cadastro de turmas</h2>
+
+        <form id="formTurmas">
+            <input type="hidden" id="turmaId">
+
+            <label>Nome da turma</label>
+            <input type="text" id="turmaNome" required placeholder="Ex.: 1º A">
+
+            <label>Período</label>
+            <select id="turmaPeriodo">
+                <option value="">Selecione</option>
+                <option>Manhã</option>
+                <option>Tarde</option>
+                <option>Noite</option>
+                <option>Integral</option>
+            </select>
+
+            <label>Ano letivo</label>
+            <input type="number" id="turmaAno" placeholder="2026">
+
+            <button type="submit" id="salvarTurma">Cadastrar turma</button>
+            <button type="button" id="cancelarTurma" hidden>Cancelar</button>
+        </form>
+
+        <h3>Turmas cadastradas</h3>
+        <input type="search" id="buscaTurmas" placeholder="Pesquisar turma">
+
+        <div class="tabela">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Turma</th>
+                        <th>Período</th>
+                        <th>Ano</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="listaTurmas"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <p class="aviso">
+        Os dados ficam salvos no navegador utilizado.
+    </p>
+
 </main>
 
-<footer class="rodape">
-    <p>Portal Escolar - Projeto acadêmico</p>
-    <p>© 2026</p>
+<footer>
+    Cadastro Escolar 2
 </footer>
-
-<button id="voltarTopo" class="voltar-topo">↑</button>
 
 </body>
 </html>
